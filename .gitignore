@@ -1,0 +1,8 @@
+# Private data and seed files must never reach the public repo
+private/
+*.xlsx
+*.docx
+*.pdf
+*.jpeg
+*.jpg
+node_modules/

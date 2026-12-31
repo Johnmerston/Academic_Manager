@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PG Zoology Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>PG Zoology Planner</h1>
+    <nav class="tabs">
+      <button data-tab="calendar" class="active">Calendar</button>
+      <button data-tab="syllabus">Syllabus &amp; Attendance</button>
+    </nav>
+    <div class="top-right">
+      <label>Section
+        <select id="section">
+          <option value="ALL">All</option>
+          <option value="PG1">PG I</option>
+          <option value="PG2">PG II</option>
+        </select>
+      </label>
+      <button id="pushBtn" disabled>Nothing to push</button>
+      <button id="discardBtn" class="ghost" hidden>Discard</button>
+      <button id="connectBtn" class="ghost">Connection</button>
+    </div>
+  </header>
+
+  <div id="notice" class="notice" hidden></div>
+
+  <section id="connect" class="panel connect" hidden>
+    <h2>Connect to your data</h2>
+    <p class="muted">Enter the Apps Script web app URL and your access token. Both are stored only in this browser. Nothing is shown until you connect.</p>
+    <label>Web app URL <input id="apiUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec"></label>
+    <label>Access token <input id="token" type="password" autocomplete="off"></label>
+    <button id="saveConnect">Save and load</button>
+  </section>
+
+  <main id="app" hidden>
+    <section id="view-calendar" class="view">
+      <div class="cal">
+        <div class="cal-head">
+          <button id="prev" class="ghost">&lsaquo;</button>
+          <h2 id="monthLabel"></h2>
+          <button id="next" class="ghost">&rsaquo;</button>
+        </div>
+        <div class="grid-head"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+        <div id="grid" class="grid"></div>
+        <div class="legend">
+          <span class="tag do">DO = day order</span>
+          <span class="tag hol">Holiday</span>
+          <span class="tag acad">Academic</span>
+          <span class="tag ev kind-exam">Exam</span>
+          <span class="tag ev kind-assignment">Assignment</span>
+          <span class="tag ev kind-seminar">Seminar</span>
+          <span class="tag ev kind-custom">Custom</span>
+        </div>
+        <h3>Upcoming</h3>
+        <ul id="upcoming" class="list"></ul>
+      </div>
+      <aside id="day" class="panel day"></aside>
+    </section>
+
+    <section id="view-syllabus" class="view" hidden>
+      <div class="syllabus-col">
+        <div id="courses"></div>
+        <div class="panel">
+          <h3>Add a syllabus topic</h3>
+          <form id="topicForm" class="stack">
+            <select name="courseId" id="topicCourse" required></select>
+            <input name="unit" list="unitList" placeholder="Unit, e.g. Unit I" required>
+            <datalist id="unitList"></datalist>
+            <input name="topic" placeholder="Topic, e.g. Gametogenesis" required>
+            <button type="submit">Add topic</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
